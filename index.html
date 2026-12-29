@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Royan Enterprises - Bajaj Bike Leasing Calculator</title>
+  <title>BAJAJ Bike Leasing &amp; Down Payment Calculator — Royan Enterprises</title>
+  <!-- Load Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
@@ -20,35 +22,30 @@
     };
   </script>
   <style>
+    /* Smooth view transitions & subtle scrollbars */
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
-      position: relative;
       overflow-x: hidden;
     }
-    /* Global background logo across every screen/page */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      background-image: url("WhatsApp Image 2026-12-29 at 8.47.08 PM.jpeg");
-      background-position: center;
-      background-repeat: no-repeat;
-      background-size: contain;
-      background-color: #f8fafc;
+
+    .fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
     }
-    /* Soft dark/glass overlay so cards & text stay crisp on every page */
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background: radial-gradient(circle at center, rgba(2, 6, 23, 0.72) 0%, rgba(2, 6, 23, 0.90) 100%);
-      backdrop-filter: blur(2px);
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
-    /* Smooth rotation for the Welcome logo */
-    @keyframes logoSpin {
+
+    /* Continuous smooth rotation for Welcome logo */
+    @keyframes spinSlow {
       from {
         transform: rotate(0deg);
       }
@@ -56,23 +53,44 @@
         transform: rotate(360deg);
       }
     }
-    .welcome-logo-spin {
-      animation: logoSpin 10s linear infinite;
+
+    .logo-spin {
+      animation: spinSlow 9s linear infinite;
       will-change: transform;
     }
-    .fade-in {
-      animation: fadeIn 0.25s ease-out forwards;
+
+    /* Persistent multi-layer background watermark across all views */
+    .bg-watermark-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background-color: #020617;
     }
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+
+    .bg-watermark-img {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(115vmax, 1180px);
+      height: min(115vmax, 1180px);
+      object-fit: cover;
+      border-radius: 9999px;
+      opacity: 0.42;
+      filter: contrast(1.08) saturate(1.2) drop-shadow(0 0 60px rgba(37, 99, 235, 0.28));
+      transform: translate(-50%, -50%) scale(1.04);
     }
+
+    .bg-watermark-radial {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(2, 6, 23, 0.16) 0%, rgba(15, 23, 42, 0.56) 62%, rgba(2, 6, 23, 0.88) 100%),
+        linear-gradient(180deg, rgba(2, 6, 23, 0.42) 0%, rgba(15, 23, 42, 0.68) 100%);
+    }
+
+    /* Remove number input spinners */
     input[type=number]::-webkit-inner-spin-button,
     input[type=number]::-webkit-outer-spin-button {
       -webkit-appearance: none;
@@ -83,74 +101,252 @@
     }
   </style>
 </head>
-<body class="text-slate-100 min-h-screen flex flex-col selection:bg-sky-500 selection:text-white">
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-blue-600 selection:text-white relative">
 
-  <!-- Welcome Screen Overlay -->
-  <section id="welcomeScreen" class="fixed inset-0 z-50 flex items-center justify-center px-4">
-    <div class="w-full max-w-md rounded-3xl bg-slate-950/85 border border-sky-500/30 p-7 sm:p-9 text-center shadow-2xl backdrop-blur-md fade-in">
-      <p class="text-xs font-bold uppercase tracking-[0.2em] text-sky-400 mb-2">Royan Enterprises</p>
-      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-2">Welcome</h1>
-      <p class="text-sm text-slate-300 mb-6">Bajaj Bike Leasing &amp; Down Payment Calculator</p>
-
-      <!-- Spinning Logo directly under Welcome -->
-      <div class="w-32 h-32 mx-auto mb-7 rounded-full overflow-hidden bg-white p-2 shadow-xl shadow-sky-500/25 border-2 border-sky-400/40 flex items-center justify-center">
-        <img
-          src="WhatsApp Image 2026-12-29 at 8.47.08 PM.jpeg"
-          alt="Royan Enterprises Logo"
-          class="w-full h-full object-contain welcome-logo-spin"
-        />
-      </div>
-
-      <button
-        id="enterBtn"
-        type="button"
-        class="w-full py-3.5 px-6 rounded-xl bg-sky-600 hover:bg-sky-500 active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-sky-600/30 transition-all cursor-pointer"
-      >
-        Enter
-      </button>
-    </div>
-  </section>
-
-  <!-- Main App Shell (hidden until Enter is clicked) -->
-  <div id="mainShell" class="hidden min-h-screen flex-col">
-    <!-- Top Navigation Header -->
-    <header class="sticky top-0 z-30 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-        <button id="brandHomeBtn" type="button" class="flex items-center gap-3 text-left group focus:outline-none">
-          <div class="w-9 h-9 rounded-xl bg-white p-0.5 shadow-lg shadow-sky-500/20 group-hover:scale-105 transition-transform overflow-hidden">
-            <img src="WhatsApp Image 2026-12-29 at 8.47.08 PM.jpeg" alt="Royan Enterprises" class="w-full h-full object-contain" />
-          </div>
-          <div>
-            <h1 class="text-sm sm:text-base font-bold tracking-tight text-white leading-tight">BAJAJ Lease Calculator</h1>
-          </div>
-        </button>
-
-        <div class="flex items-center gap-2">
-          <button id="headerBackBtn" type="button" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-xs sm:text-sm font-medium text-slate-200 transition-colors">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-            <span>Back</span>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <!-- Main Content Container -->
-    <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
-      <nav id="breadcrumb" class="mb-5 text-xs sm:text-sm text-slate-300 flex flex-wrap items-center gap-1.5" aria-label="Breadcrumb"></nav>
-      <div id="app"></div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="mt-auto border-t border-slate-800/70 bg-slate-950/80 backdrop-blur-sm">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-center text-xs text-slate-400 text-center">
-        <span class="font-medium text-slate-300">Developed by Lahiru Bandara</span>
-      </div>
-    </footer>
+  <!-- Persistent Background Watermark Layer (Always visible across Welcome, BAJAJ Models, and Calculator) -->
+  <div id="globalBgLayer" class="bg-watermark-layer" aria-hidden="true">
+    <img
+      data-royan-logo="true"
+      alt=""
+      class="bg-watermark-img"
+    />
+    <div class="bg-watermark-radial"></div>
   </div>
 
+  <!-- Top Navigation Header (Hidden on Welcome screen for clean splash experience) -->
+  <header id="appHeader" class="hidden sticky top-0 z-30 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <button id="brandHomeBtn" type="button" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-9 h-9 rounded-full overflow-hidden border border-blue-500/60 shadow-lg shadow-blue-600/25 group-hover:scale-105 transition-transform bg-slate-900 shrink-0">
+          <img data-royan-logo="true" alt="Royan Enterprises Logo" class="w-full h-full object-cover" />
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-white leading-tight">BAJAJ Bike Lease Calculator</h1>
+          <p class="text-[11px] text-sky-300/80 leading-tight">Royan Enterprises</p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button id="headerBackBtn" type="button" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-xs sm:text-sm font-medium text-slate-200 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span>Back</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col">
+    <!-- Breadcrumb -->
+    <nav id="breadcrumb" class="hidden mb-5 text-xs sm:text-sm text-slate-400 flex-wrap items-center gap-1.5" aria-label="Breadcrumb"></nav>
+
+    <!-- Dynamic App Views -->
+    <div id="app" class="flex-1 flex flex-col"></div>
+  </main>
+
+  <!-- Subtle Footer -->
+  <footer class="relative z-10 mt-auto border-t border-slate-800/70 bg-slate-950/75 backdrop-blur-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-center text-xs text-slate-400 text-center">
+      <span class="font-medium">Developed by Lahiru Bandara</span>
+    </div>
+  </footer>
+
   <script>
+    /**
+     * Self-contained Royan Enterprises logo resolver:
+     * 1. Probes external image candidates ('./WhatsApp Image 2026-12-29 at 8.47.08 PM.jpeg', './royan.jpeg').
+     * 2. Falls back automatically to a high-resolution Canvas-rendered Data URI matching
+     *    the ROYAN ENTERPRISES logo so it never disappears offline or on another device.
+     */
+    const ROYAN_LOGO_CANDIDATES = [
+      "./WhatsApp Image 2026-12-29 at 8.47.08 PM.jpeg",
+      "./royan.jpeg"
+    ];
+
+    const ROYAN_LOGO_DATA_URI = (function generateRoyanFallbackLogoDataURI() {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return "";
+
+        const cx = 256;
+        const cy = 256;
+
+        // Clean light-blue/slate circular backdrop to match ROYAN ENTERPRISES emblem
+        const bgGrad = ctx.createRadialGradient(cx, cy - 30, 30, cx, cy, 256);
+        bgGrad.addColorStop(0, "#ffffff");
+        bgGrad.addColorStop(0.75, "#f8fafc");
+        bgGrad.addColorStop(1, "#dbeafe");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, 512, 512);
+
+        // Outer blue & metallic arc
+        ctx.lineWidth = 18;
+        ctx.lineCap = "round";
+        const arcGrad = ctx.createLinearGradient(40, 40, 472, 260);
+        arcGrad.addColorStop(0, "#1d4ed8");
+        arcGrad.addColorStop(0.5, "#3b82f6");
+        arcGrad.addColorStop(1, "#0f172a");
+        ctx.strokeStyle = arcGrad;
+        ctx.beginPath();
+        ctx.arc(cx, cy - 10, 212, Math.PI * 0.96, Math.PI * 2.04);
+        ctx.stroke();
+
+        // Inner metallic steel arc
+        ctx.lineWidth = 9;
+        ctx.strokeStyle = "#475569";
+        ctx.beginPath();
+        ctx.arc(cx, cy - 10, 190, Math.PI * 1.15, Math.PI * 1.98);
+        ctx.stroke();
+
+        // Bold "R" emblem
+        const rGrad = ctx.createLinearGradient(160, 110, 350, 330);
+        rGrad.addColorStop(0, "#3b82f6");
+        rGrad.addColorStop(0.5, "#1d4ed8");
+        rGrad.addColorStop(1, "#0f172a");
+        ctx.fillStyle = rGrad;
+        ctx.beginPath();
+        ctx.moveTo(156, 128);
+        ctx.lineTo(298, 128);
+        ctx.quadraticCurveTo(348, 128, 348, 184);
+        ctx.quadraticCurveTo(348, 232, 294, 242);
+        ctx.lineTo(364, 326);
+        ctx.lineTo(286, 326);
+        ctx.lineTo(212, 236);
+        ctx.lineTo(278, 236);
+        ctx.quadraticCurveTo(304, 234, 304, 196);
+        ctx.quadraticCurveTo(304, 174, 276, 174);
+        ctx.lineTo(212, 174);
+        ctx.closePath();
+        ctx.fill();
+
+        // Metallic wing bars on the right
+        const wingGrad = ctx.createLinearGradient(335, 180, 470, 320);
+        wingGrad.addColorStop(0, "#e2e8f0");
+        wingGrad.addColorStop(0.5, "#64748b");
+        wingGrad.addColorStop(1, "#0f172a");
+        ctx.fillStyle = wingGrad;
+        [188, 234, 280].forEach((y, idx) => {
+          ctx.beginPath();
+          ctx.moveTo(334 + idx * 8, y);
+          ctx.lineTo(476 - idx * 24, y);
+          ctx.lineTo(432 - idx * 24, y + 34);
+          ctx.lineTo(312 + idx * 8, y + 34);
+          ctx.closePath();
+          ctx.fill();
+        });
+
+        // Stylized motorcycle wheel & silhouette
+        ctx.strokeStyle = "#0f172a";
+        ctx.lineWidth = 12;
+        ctx.beginPath();
+        ctx.arc(124, 304, 54, Math.PI * 0.75, Math.PI * 1.85);
+        ctx.stroke();
+
+        ctx.fillStyle = "#1d4ed8";
+        ctx.beginPath();
+        ctx.moveTo(106, 224);
+        ctx.lineTo(176, 198);
+        ctx.lineTo(192, 236);
+        ctx.lineTo(126, 250);
+        ctx.closePath();
+        ctx.fill();
+
+        // "ROYAN" title
+        const textGrad = ctx.createLinearGradient(0, 345, 0, 435);
+        textGrad.addColorStop(0, "#2563eb");
+        textGrad.addColorStop(0.55, "#1e3a8a");
+        textGrad.addColorStop(1, "#0f172a");
+        ctx.fillStyle = textGrad;
+        ctx.font = "900 78px Inter, Arial, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("ROYAN", cx, 392);
+
+        // "ENTERPRISES" subtitle with flanking lines
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "800 24px Inter, Arial, sans-serif";
+        ctx.fillText("ENTERPRISES", cx, 444);
+
+        ctx.strokeStyle = "#1d4ed8";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(46, 444);
+        ctx.lineTo(156, 444);
+        ctx.moveTo(356, 444);
+        ctx.lineTo(466, 444);
+        ctx.stroke();
+
+        return canvas.toDataURL("image/jpeg", 0.92);
+      } catch (err) {
+        return "";
+      }
+    })();
+
+    let resolvedLogoSrc = ROYAN_LOGO_DATA_URI;
+    let logoProbeStarted = false;
+
+    function resolveRoyanLogoSource(onResolved) {
+      if (logoProbeStarted) {
+        onResolved(resolvedLogoSrc);
+        return;
+      }
+      logoProbeStarted = true;
+
+      let index = 0;
+      function tryNext() {
+        if (index >= ROYAN_LOGO_CANDIDATES.length) {
+          resolvedLogoSrc = ROYAN_LOGO_DATA_URI;
+          onResolved(resolvedLogoSrc);
+          return;
+        }
+        const candidate = ROYAN_LOGO_CANDIDATES[index++];
+        const probe = new Image();
+        probe.onload = () => {
+          resolvedLogoSrc = candidate;
+          onResolved(resolvedLogoSrc);
+        };
+        probe.onerror = tryNext;
+        probe.src = candidate;
+      }
+      tryNext();
+    }
+
+    /**
+     * Hydrate all logo <img> elements with resolved external image or fallback Data URI.
+     */
+    function hydrateRoyanLogos() {
+      const imgs = document.querySelectorAll('img[data-royan-logo="true"]');
+      imgs.forEach((img) => {
+        if (!img.src && ROYAN_LOGO_DATA_URI) {
+          img.src = ROYAN_LOGO_DATA_URI;
+        }
+        img.onerror = function onLogoError() {
+          if (this.dataset.fallbackApplied === "true") return;
+          this.dataset.fallbackApplied = "true";
+          if (ROYAN_LOGO_DATA_URI) {
+            this.src = ROYAN_LOGO_DATA_URI;
+          }
+        };
+      });
+
+      resolveRoyanLogoSource((src) => {
+        if (!src) return;
+        document.querySelectorAll('img[data-royan-logo="true"]').forEach((img) => {
+          if (img.src !== src) {
+            img.src = src;
+          }
+        });
+      });
+    }
+
+    /**
+     * BAJAJ-only bike data (prices in LKR, t1 = 1st method Total, t2 = 2nd method Total)
+     */
     const BIKE_DATA = {
       BAJAJ: [
         { name: "Ct 100", price: 599950, t1: 72949, t2: 57949 },
@@ -163,6 +359,9 @@
       ]
     };
 
+    /**
+     * Lease tenure configurations (in months)
+     */
     const tenures = [
       { label: "1 Year", months: 12 },
       { label: "1.5 Years", months: 18 },
@@ -173,7 +372,7 @@
       { label: "4 Years", months: 48 }
     ];
 
-    const ANNUAL_RATE = 0.33;
+    const ANNUAL_RATE = 0.33; // 33% annual interest rate
     const MONTHLY_RATE = ANNUAL_RATE / 12;
 
     function formatLKR(amount, decimals = 0) {
@@ -191,114 +390,185 @@
       return principal * ((r * factor) / (factor - 1));
     }
 
-    let hasEntered = false;
-    let currentState = { view: "models", brand: "BAJAJ", modelIndex: null };
+    /**
+     * Application state managed via HTML5 History API.
+     * Starts on 'welcome', then navigates to 'brand' (BAJAJ) and 'calc'.
+     */
+    let currentState = { view: "welcome", brand: "BAJAJ", modelIndex: null };
 
-    const welcomeScreen = document.getElementById("welcomeScreen");
-    const mainShell = document.getElementById("mainShell");
-    const enterBtn = document.getElementById("enterBtn");
     const appEl = document.getElementById("app");
+    const appHeaderEl = document.getElementById("appHeader");
     const breadcrumbEl = document.getElementById("breadcrumb");
     const headerBackBtn = document.getElementById("headerBackBtn");
     const brandHomeBtn = document.getElementById("brandHomeBtn");
 
-    function showMainApp() {
-      hasEntered = true;
-      welcomeScreen.classList.add("hidden");
-      mainShell.classList.remove("hidden");
-      mainShell.classList.add("flex");
-      render();
+    function buildHash(state) {
+      if (state.view === "welcome") return "#welcome";
+      if (state.view === "brand") return "#brand=BAJAJ";
+      if (state.view === "calc" && state.modelIndex !== null) {
+        return `#brand=BAJAJ&model=${state.modelIndex}`;
+      }
+      return "#welcome";
     }
-
-    function showWelcomeScreen() {
-      hasEntered = false;
-      mainShell.classList.add("hidden");
-      mainShell.classList.remove("flex");
-      welcomeScreen.classList.remove("hidden");
-    }
-
-    enterBtn.addEventListener("click", () => {
-      navigateTo({ view: "models", brand: "BAJAJ", modelIndex: null });
-      showMainApp();
-    });
 
     function navigateTo(nextState, replace = false) {
-      currentState = nextState;
-      const hash = nextState.view === "calc" && nextState.modelIndex !== null
-        ? `#brand=BAJAJ&model=${nextState.modelIndex}`
-        : "#models=BAJAJ";
+      const normalized = {
+        view: nextState.view || "welcome",
+        brand: "BAJAJ",
+        modelIndex: nextState.view === "calc" ? nextState.modelIndex : null
+      };
+      currentState = normalized;
+      const hash = buildHash(normalized);
       try {
         if (replace) {
-          history.replaceState(nextState, "", hash);
+          history.replaceState(normalized, "", hash);
         } else {
-          history.pushState(nextState, "", hash);
+          history.pushState(normalized, "", hash);
         }
-      } catch (e) {}
-      if (hasEntered) {
-        render();
+      } catch (e) {
+        // Fallback if pushState is restricted in sandboxed iframes
       }
+      render();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function goBack() {
       if (currentState.view === "calc") {
-        navigateTo({ view: "models", brand: "BAJAJ", modelIndex: null });
-      } else {
-        showWelcomeScreen();
+        navigateTo({ view: "brand", brand: "BAJAJ", modelIndex: null });
+      } else if (currentState.view === "brand") {
+        navigateTo({ view: "welcome", brand: "BAJAJ", modelIndex: null });
       }
     }
 
     headerBackBtn.addEventListener("click", goBack);
     brandHomeBtn.addEventListener("click", () => {
-      navigateTo({ view: "models", brand: "BAJAJ", modelIndex: null });
+      navigateTo({ view: "brand", brand: "BAJAJ", modelIndex: null });
     });
 
     window.addEventListener("popstate", (event) => {
       if (event.state && event.state.view) {
-        currentState = event.state;
-        showMainApp();
+        currentState = {
+          view: event.state.view,
+          brand: "BAJAJ",
+          modelIndex: event.state.modelIndex ?? null
+        };
       } else {
-        showWelcomeScreen();
+        currentState = { view: "welcome", brand: "BAJAJ", modelIndex: null };
       }
+      render();
     });
 
     function renderHeaderControls() {
-      if (currentState.view === "models") {
+      if (currentState.view === "welcome") {
+        appHeaderEl.classList.add("hidden");
+        breadcrumbEl.classList.add("hidden");
         headerBackBtn.classList.add("hidden");
         headerBackBtn.classList.remove("inline-flex");
-        breadcrumbEl.innerHTML = `<span class="text-sky-300 font-semibold">BAJAJ</span>`;
         return;
       }
 
+      appHeaderEl.classList.remove("hidden");
+      breadcrumbEl.classList.remove("hidden");
       headerBackBtn.classList.remove("hidden");
       headerBackBtn.classList.add("inline-flex");
 
-      const bike = BIKE_DATA.BAJAJ[currentState.modelIndex];
-      breadcrumbEl.innerHTML = `
-        <button type="button" id="bcModels" class="hover:text-white transition-colors">BAJAJ</button>
-        <span class="text-slate-500">/</span>
-        <span class="text-white font-medium">${bike.name}</span>
-      `;
-      document.getElementById("bcModels").addEventListener("click", () => {
-        navigateTo({ view: "models", brand: "BAJAJ", modelIndex: null });
+      if (currentState.view === "brand") {
+        breadcrumbEl.innerHTML = `
+          <button type="button" data-nav="welcome" class="hover:text-white transition-colors">Welcome</button>
+          <span class="text-slate-600">/</span>
+          <span class="text-slate-200 font-medium">BAJAJ</span>
+        `;
+      } else if (currentState.view === "calc") {
+        const bike = BIKE_DATA.BAJAJ[currentState.modelIndex];
+        breadcrumbEl.innerHTML = `
+          <button type="button" data-nav="welcome" class="hover:text-white transition-colors">Welcome</button>
+          <span class="text-slate-600">/</span>
+          <button type="button" data-nav="brand" class="hover:text-white transition-colors">BAJAJ</button>
+          <span class="text-slate-600">/</span>
+          <span class="text-slate-200 font-medium">${bike ? bike.name : "Calculator"}</span>
+        `;
+      }
+
+      breadcrumbEl.querySelectorAll("[data-nav]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-nav");
+          if (target === "welcome") {
+            navigateTo({ view: "welcome", brand: "BAJAJ", modelIndex: null });
+          } else if (target === "brand") {
+            navigateTo({ view: "brand", brand: "BAJAJ", modelIndex: null });
+          }
+        });
       });
     }
 
     function render() {
       renderHeaderControls();
-      if (currentState.view === "calc" && BIKE_DATA.BAJAJ[currentState.modelIndex]) {
+
+      if (currentState.view === "brand") {
+        renderBajajModelsView();
+      } else if (currentState.view === "calc" && BIKE_DATA.BAJAJ[currentState.modelIndex]) {
         renderCalculatorView(currentState.modelIndex);
       } else {
-        renderModelsView();
+        renderWelcomeView();
       }
+
+      hydrateRoyanLogos();
     }
 
-    function renderModelsView() {
+    /**
+     * 1. Welcome Splash Screen
+     */
+    function renderWelcomeView() {
+      appEl.innerHTML = `
+        <section class="fade-in flex-1 flex flex-col items-center justify-center text-center py-8 sm:py-12">
+          <div class="w-full max-w-md rounded-3xl bg-slate-950/65 backdrop-blur-md border border-slate-700/70 p-8 sm:p-10 shadow-2xl shadow-black/50 flex flex-col items-center">
+            <h1 class="text-4xl sm:text-5xl font-black tracking-tight text-white mb-7">
+              Welcome
+            </h1>
+
+            <!-- Spinning Logo Frame -->
+            <div class="relative w-44 h-44 sm:w-52 sm:h-52 mb-8 flex items-center justify-center">
+              <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-blue-600/35 via-sky-400/15 to-slate-200/20 blur-md"></div>
+              <div class="relative w-full h-full rounded-full p-1.5 bg-gradient-to-tr from-blue-600 via-sky-300 to-slate-800 shadow-2xl logo-spin">
+                <img
+                  data-royan-logo="true"
+                  alt="Royan Enterprises BAJAJ Logo"
+                  class="w-full h-full rounded-full object-cover bg-white"
+                />
+              </div>
+            </div>
+
+            <button
+              id="enterAppBtn"
+              type="button"
+              class="w-full sm:w-auto min-w-[200px] px-9 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-500 hover:to-sky-500 active:scale-[0.98] text-white font-extrabold text-base sm:text-lg tracking-wide shadow-lg shadow-blue-600/30 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-400"
+            >
+              Enter
+            </button>
+          </div>
+        </section>
+      `;
+
+      document.getElementById("enterAppBtn").addEventListener("click", () => {
+        navigateTo({ view: "brand", brand: "BAJAJ", modelIndex: null });
+      });
+    }
+
+    /**
+     * 2. BAJAJ Models View (ONLY BAJAJ bike models)
+     */
+    function renderBajajModelsView() {
       const models = BIKE_DATA.BAJAJ;
+
       appEl.innerHTML = `
         <section class="fade-in">
-          <div class="mb-6">
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">BAJAJ Models</h2>
+          <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider text-sky-300 bg-blue-500/15 border border-blue-500/30 mb-2">
+                Royan Enterprises
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">BAJAJ Models</h2>
+            </div>
           </div>
 
           <div class="grid grid-cols-1 gap-3">
@@ -306,12 +576,13 @@
               <button
                 type="button"
                 data-model-idx="${idx}"
-                class="group w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 sm:p-5 rounded-2xl bg-slate-900/85 hover:bg-slate-800/90 border border-slate-700/80 hover:border-sky-400/70 backdrop-blur-sm transition-all duration-150 text-left focus:outline-none focus:ring-2 focus:ring-sky-500"
+                class="group w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 sm:p-5 rounded-2xl bg-slate-950/65 backdrop-blur-md hover:bg-slate-900/80 border border-slate-800/90 hover:border-blue-500/60 transition-all duration-150 text-left focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
                 <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-sky-200 transition-colors">${bike.name}</h3>
+
                 <div class="flex items-center justify-between sm:justify-end gap-4">
                   <span class="text-lg sm:text-xl font-extrabold text-emerald-400 tabular-nums">${formatLKR(bike.price)}</span>
-                  <div class="w-8 h-8 rounded-lg bg-slate-950/70 border border-slate-700/60 flex items-center justify-center text-slate-300 group-hover:text-white group-hover:border-sky-400/60 transition-all shrink-0">
+                  <div class="w-8 h-8 rounded-lg bg-slate-950/80 border border-slate-700/60 flex items-center justify-center text-slate-400 group-hover:text-white group-hover:border-blue-500/50 transition-all shrink-0">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                     </svg>
@@ -323,7 +594,7 @@
         </section>
       `;
 
-      appEl.querySelectorAll("[data-model-idx]").forEach(item => {
+      appEl.querySelectorAll("[data-model-idx]").forEach((item) => {
         item.addEventListener("click", () => {
           const modelIndex = parseInt(item.getAttribute("data-model-idx"), 10);
           navigateTo({ view: "calc", brand: "BAJAJ", modelIndex });
@@ -331,20 +602,23 @@
       });
     }
 
+    /**
+     * 3. Calculator View: Down Payment Input + 1st & 2nd Method Results
+     */
     function renderCalculatorView(modelIndex) {
       const bike = BIKE_DATA.BAJAJ[modelIndex];
 
       appEl.innerHTML = `
         <section class="fade-in space-y-6">
-          <div class="rounded-2xl bg-slate-900/88 border border-slate-700/80 backdrop-blur-sm p-5 sm:p-6 shadow-xl">
+          <div class="rounded-2xl bg-slate-950/70 backdrop-blur-md border border-slate-800 p-5 sm:p-6 shadow-xl">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-800">
               <div>
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider text-sky-300 bg-sky-500/15 mb-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider text-sky-300 bg-blue-500/15 border border-blue-500/30 mb-2">
                   BAJAJ
                 </span>
                 <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">${bike.name}</h2>
               </div>
-              <div class="sm:text-right bg-slate-950/75 border border-slate-800 rounded-xl px-4 py-3">
+              <div class="sm:text-right bg-slate-950/80 border border-slate-800/80 rounded-xl px-4 py-3">
                 <span class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Bike Price</span>
                 <span class="text-2xl sm:text-3xl font-extrabold text-emerald-400 tabular-nums">${formatLKR(bike.price)}</span>
               </div>
@@ -364,17 +638,17 @@
                     min="0"
                     step="any"
                     placeholder="Enter down payment amount (e.g., 250000)"
-                    class="w-full pl-12 pr-4 py-3.5 rounded-xl bg-slate-950/85 border border-slate-700 text-white placeholder-slate-500 text-base font-semibold focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-all tabular-nums"
+                    class="w-full pl-12 pr-4 py-3.5 rounded-xl bg-slate-950/90 border border-slate-700 text-white placeholder-slate-500 text-base font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all tabular-nums"
                   />
                 </div>
                 <button
                   type="submit"
-                  class="px-7 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-500 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-lg shadow-sky-600/25 transition-all cursor-pointer"
+                  class="px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-lg shadow-blue-600/25 transition-all cursor-pointer"
                 >
                   Process
                 </button>
               </div>
-              <div id="validationMsg" class="hidden mt-3 px-4 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/35 text-rose-200 text-xs sm:text-sm font-medium"></div>
+              <div id="validationMsg" class="hidden mt-3 px-4 py-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs sm:text-sm font-medium"></div>
             </form>
           </div>
 
@@ -444,12 +718,15 @@
     function buildMethodCard({ title, limitPct, bikePrice, downPayment, totalDeduction, isAvailable }) {
       if (!isAvailable) {
         return `
-          <article class="rounded-2xl bg-slate-900/88 border border-slate-700/80 backdrop-blur-sm p-5 sm:p-6 flex flex-col justify-between">
+          <article class="rounded-2xl bg-slate-950/70 backdrop-blur-md border border-slate-800 p-5 sm:p-6 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-800">
                 <h3 class="text-lg font-extrabold text-white">${title}</h3>
               </div>
-              <div class="mt-6 p-5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-center">
+              <div class="mt-6 p-5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-center">
+                <svg class="w-8 h-8 text-amber-400 mx-auto mb-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 100 20 10 10 0 000-20z" />
+                </svg>
                 <p class="text-sm font-semibold text-amber-200">Not available for this model</p>
               </div>
             </div>
@@ -464,17 +741,17 @@
       const isApproved = downPayment >= totalDeduction && ltvRatio <= limitPct;
 
       const statusBadge = isApproved
-        ? `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 shrink-0">
+        ? `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shrink-0">
              <span class="text-sm leading-none">&#10003;</span> Approved
            </span>`
-        : `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/35 shrink-0">
+        : `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30 shrink-0">
              <span class="text-sm leading-none">&#10007;</span> Not eligible
            </span>`;
 
-      const borderAccent = isApproved ? "border-emerald-500/40" : "border-rose-500/40";
+      const borderAccent = isApproved ? "border-emerald-500/35" : "border-rose-500/35";
 
       return `
-        <article class="rounded-2xl bg-slate-900/90 border ${borderAccent} backdrop-blur-sm p-5 sm:p-6 shadow-xl flex flex-col">
+        <article class="rounded-2xl bg-slate-950/70 backdrop-blur-md border ${borderAccent} p-5 sm:p-6 shadow-xl flex flex-col">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-800">
             <h3 class="text-lg font-extrabold text-white">${title}</h3>
             ${statusBadge}
@@ -485,7 +762,7 @@
               <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">
                 Monthly Installments
               </h4>
-              <div class="overflow-hidden rounded-xl border border-slate-800 bg-slate-950/65">
+              <div class="overflow-hidden rounded-xl border border-slate-800 bg-slate-950/70">
                 <table class="w-full text-sm">
                   <thead>
                     <tr class="bg-slate-900/90 text-slate-400 text-[11px] uppercase tracking-wider">
@@ -495,7 +772,7 @@
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-slate-800/70">
-                    ${tenures.map(t => {
+                    ${tenures.map((t) => {
                       const emi = calculateEMI(loanAmount, t.months);
                       return `
                         <tr class="hover:bg-slate-900/60 transition-colors">
@@ -510,7 +787,7 @@
               </div>
             </div>
           ` : `
-            <div class="mt-6 p-6 rounded-xl bg-rose-500/15 border border-rose-500/30 text-center">
+            <div class="mt-6 p-6 rounded-xl bg-rose-500/10 border border-rose-500/25 text-center">
               <p class="text-base font-bold text-rose-300">Not eligible</p>
             </div>
           `}
@@ -518,9 +795,10 @@
       `;
     }
 
+    // Initialize app on load starting with Welcome screen
     (function init() {
-      history.replaceState({ view: "models", brand: "BAJAJ", modelIndex: null }, "", "#models=BAJAJ");
-      showWelcomeScreen();
+      hydrateRoyanLogos();
+      navigateTo({ view: "welcome", brand: "BAJAJ", modelIndex: null }, true);
     })();
   </script>
 </body>
