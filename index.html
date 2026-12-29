@@ -3,10 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bajaj Bike Leasing &amp; Down Payment Calculator</title>
-  <!-- Load Tailwind CSS -->
+  <title>Royan Enterprises - Bajaj Bike Leasing Calculator</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Load Inter Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -16,25 +14,51 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-            }
           }
         }
       }
     };
   </script>
   <style>
-    /* Smooth view transitions & subtle scrollbars */
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* Global background logo across every screen/page */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image: url("WhatsApp Image 2026-12-29 at 8.47.08 PM.jpeg");
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-color: #f8fafc;
+    }
+    /* Soft dark/glass overlay so cards & text stay crisp on every page */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(circle at center, rgba(2, 6, 23, 0.72) 0%, rgba(2, 6, 23, 0.90) 100%);
+      backdrop-filter: blur(2px);
+    }
+    /* Smooth rotation for the Welcome logo */
+    @keyframes logoSpin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    .welcome-logo-spin {
+      animation: logoSpin 10s linear infinite;
+      will-change: transform;
     }
     .fade-in {
       animation: fadeIn 0.25s ease-out forwards;
@@ -49,7 +73,6 @@
         transform: translateY(0);
       }
     }
-    /* Remove number input spinners */
     input[type=number]::-webkit-inner-spin-button,
     input[type=number]::-webkit-outer-spin-button {
       -webkit-appearance: none;
@@ -60,56 +83,74 @@
     }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+<body class="text-slate-100 min-h-screen flex flex-col selection:bg-sky-500 selection:text-white">
 
-  <!-- Top Navigation Header -->
-  <header class="sticky top-0 z-30 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <button id="brandHomeBtn" type="button" class="flex items-center gap-3 text-left group focus:outline-none">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-sky-600 flex items-center justify-center shadow-lg shadow-sky-500/20 group-hover:scale-105 transition-transform">
-          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 17a2 2 0 104 0 2 2 0 00-4 0zm10 0a2 2 0 104 0 2 2 0 00-4 0z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17l3-7h5l2 4m-7-4L8 7H6m9 7h2a2 2 0 012 2v1" />
-          </svg>
-        </div>
-        <div>
-          <h1 class="text-sm sm:text-base font-bold tracking-tight text-white leading-tight">Bajaj Bike Lease Calculator</h1>
-        </div>
-      </button>
+  <!-- Welcome Screen Overlay -->
+  <section id="welcomeScreen" class="fixed inset-0 z-50 flex items-center justify-center px-4">
+    <div class="w-full max-w-md rounded-3xl bg-slate-950/85 border border-sky-500/30 p-7 sm:p-9 text-center shadow-2xl backdrop-blur-md fade-in">
+      <p class="text-xs font-bold uppercase tracking-[0.2em] text-sky-400 mb-2">Royan Enterprises</p>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-2">Welcome</h1>
+      <p class="text-sm text-slate-300 mb-6">Bajaj Bike Leasing &amp; Down Payment Calculator</p>
 
-      <div class="flex items-center gap-2">
-        <button id="headerBackBtn" type="button" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-xs sm:text-sm font-medium text-slate-200 transition-colors">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-          </svg>
-          <span>Back</span>
-        </button>
+      <!-- Spinning Logo directly under Welcome -->
+      <div class="w-32 h-32 mx-auto mb-7 rounded-full overflow-hidden bg-white p-2 shadow-xl shadow-sky-500/25 border-2 border-sky-400/40 flex items-center justify-center">
+        <img
+          src="WhatsApp Image 2026-12-29 at 8.47.08 PM.jpeg"
+          alt="Royan Enterprises Logo"
+          class="w-full h-full object-contain welcome-logo-spin"
+        />
       </div>
+
+      <button
+        id="enterBtn"
+        type="button"
+        class="w-full py-3.5 px-6 rounded-xl bg-sky-600 hover:bg-sky-500 active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-sky-600/30 transition-all cursor-pointer"
+      >
+        Enter
+      </button>
     </div>
-  </header>
+  </section>
 
-  <!-- Main Content Container -->
-  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
-    <!-- Breadcrumb -->
-    <nav id="breadcrumb" class="mb-5 text-xs sm:text-sm text-slate-400 flex flex-wrap items-center gap-1.5" aria-label="Breadcrumb"></nav>
+  <!-- Main App Shell (hidden until Enter is clicked) -->
+  <div id="mainShell" class="hidden min-h-screen flex-col">
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-30 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <button id="brandHomeBtn" type="button" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-white p-0.5 shadow-lg shadow-sky-500/20 group-hover:scale-105 transition-transform overflow-hidden">
+            <img src="WhatsApp Image 2026-12-29 at 8.47.08 PM.jpeg" alt="Royan Enterprises" class="w-full h-full object-contain" />
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-bold tracking-tight text-white leading-tight">BAJAJ Lease Calculator</h1>
+          </div>
+        </button>
 
-    <!-- Dynamic App Views -->
-    <div id="app"></div>
-  </main>
+        <div class="flex items-center gap-2">
+          <button id="headerBackBtn" type="button" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-xs sm:text-sm font-medium text-slate-200 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>Back</span>
+          </button>
+        </div>
+      </div>
+    </header>
 
-  <!-- Subtle Footer -->
-  <footer class="mt-auto border-t border-slate-800/70 bg-slate-950/60">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-center text-xs text-slate-500 text-center">
-      <span class="font-medium text-slate-400">Developed by Lahiru Bandara</span>
-    </div>
-  </footer>
+    <!-- Main Content Container -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <nav id="breadcrumb" class="mb-5 text-xs sm:text-sm text-slate-300 flex flex-wrap items-center gap-1.5" aria-label="Breadcrumb"></nav>
+      <div id="app"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto border-t border-slate-800/70 bg-slate-950/80 backdrop-blur-sm">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-center text-xs text-slate-400 text-center">
+        <span class="font-medium text-slate-300">Developed by Lahiru Bandara</span>
+      </div>
+    </footer>
+  </div>
 
   <script>
-    const ACTIVE_BRAND = "BAJAJ";
-
-    /**
-     * Exact BAJAJ Bike Data (prices in LKR, t1 = 1st method Total, t2 = 2nd method Total)
-     */
     const BIKE_DATA = {
       BAJAJ: [
         { name: "Ct 100", price: 599950, t1: 72949, t2: 57949 },
@@ -120,13 +161,6 @@
         { name: "Pulsar NS125", price: 795950, t1: 76870, t2: null },
         { name: "Pulsar NS200", price: 1124950, t1: 83050, t2: null }
       ]
-    };
-
-    const brandMeta = {
-      BAJAJ: {
-        color: "from-blue-500/20 to-sky-600/5 border-blue-500/30 hover:border-blue-400/60",
-        badge: "text-sky-400 bg-sky-500/10"
-      }
     };
 
     const tenures = [
@@ -157,91 +191,114 @@
       return principal * ((r * factor) / (factor - 1));
     }
 
-    let currentState = { view: "brand", brand: ACTIVE_BRAND, modelIndex: null };
+    let hasEntered = false;
+    let currentState = { view: "models", brand: "BAJAJ", modelIndex: null };
 
+    const welcomeScreen = document.getElementById("welcomeScreen");
+    const mainShell = document.getElementById("mainShell");
+    const enterBtn = document.getElementById("enterBtn");
     const appEl = document.getElementById("app");
     const breadcrumbEl = document.getElementById("breadcrumb");
     const headerBackBtn = document.getElementById("headerBackBtn");
     const brandHomeBtn = document.getElementById("brandHomeBtn");
 
-    function buildHash(state) {
-      if (state.view === "calc" && state.modelIndex !== null) {
-        return `#brand=${ACTIVE_BRAND}&model=${state.modelIndex}`;
-      }
-      return `#brand=${ACTIVE_BRAND}`;
+    function showMainApp() {
+      hasEntered = true;
+      welcomeScreen.classList.add("hidden");
+      mainShell.classList.remove("hidden");
+      mainShell.classList.add("flex");
+      render();
     }
 
+    function showWelcomeScreen() {
+      hasEntered = false;
+      mainShell.classList.add("hidden");
+      mainShell.classList.remove("flex");
+      welcomeScreen.classList.remove("hidden");
+    }
+
+    enterBtn.addEventListener("click", () => {
+      navigateTo({ view: "models", brand: "BAJAJ", modelIndex: null });
+      showMainApp();
+    });
+
     function navigateTo(nextState, replace = false) {
-      currentState = {
-        view: nextState.view === "calc" ? "calc" : "brand",
-        brand: ACTIVE_BRAND,
-        modelIndex: nextState.view === "calc" ? nextState.modelIndex : null
-      };
-      const hash = buildHash(currentState);
+      currentState = nextState;
+      const hash = nextState.view === "calc" && nextState.modelIndex !== null
+        ? `#brand=BAJAJ&model=${nextState.modelIndex}`
+        : "#models=BAJAJ";
       try {
         if (replace) {
-          history.replaceState(currentState, "", hash);
+          history.replaceState(nextState, "", hash);
         } else {
-          history.pushState(currentState, "", hash);
+          history.pushState(nextState, "", hash);
         }
-      } catch (e) {
-        // Fallback for sandboxed iframes
+      } catch (e) {}
+      if (hasEntered) {
+        render();
       }
-      render();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function goBackToBajaj() {
-      navigateTo({ view: "brand", brand: ACTIVE_BRAND, modelIndex: null });
+    function goBack() {
+      if (currentState.view === "calc") {
+        navigateTo({ view: "models", brand: "BAJAJ", modelIndex: null });
+      } else {
+        showWelcomeScreen();
+      }
     }
 
-    headerBackBtn.addEventListener("click", goBackToBajaj);
-    brandHomeBtn.addEventListener("click", goBackToBajaj);
+    headerBackBtn.addEventListener("click", goBack);
+    brandHomeBtn.addEventListener("click", () => {
+      navigateTo({ view: "models", brand: "BAJAJ", modelIndex: null });
+    });
 
     window.addEventListener("popstate", (event) => {
-      if (event.state && event.state.view === "calc" && BIKE_DATA[ACTIVE_BRAND]?.[event.state.modelIndex]) {
-        currentState = { view: "calc", brand: ACTIVE_BRAND, modelIndex: event.state.modelIndex };
+      if (event.state && event.state.view) {
+        currentState = event.state;
+        showMainApp();
       } else {
-        currentState = { view: "brand", brand: ACTIVE_BRAND, modelIndex: null };
+        showWelcomeScreen();
       }
-      render();
     });
 
     function renderHeaderControls() {
-      if (currentState.view === "calc" && BIKE_DATA[ACTIVE_BRAND]?.[currentState.modelIndex]) {
-        const bike = BIKE_DATA[ACTIVE_BRAND][currentState.modelIndex];
-        headerBackBtn.classList.remove("hidden");
-        headerBackBtn.classList.add("inline-flex");
-        breadcrumbEl.innerHTML = `
-          <button type="button" data-nav="brand" class="hover:text-white transition-colors">${ACTIVE_BRAND}</button>
-          <span class="text-slate-600">/</span>
-          <span class="text-slate-200 font-medium">${bike.name}</span>
-        `;
-        breadcrumbEl.querySelector("[data-nav='brand']")?.addEventListener("click", goBackToBajaj);
+      if (currentState.view === "models") {
+        headerBackBtn.classList.add("hidden");
+        headerBackBtn.classList.remove("inline-flex");
+        breadcrumbEl.innerHTML = `<span class="text-sky-300 font-semibold">BAJAJ</span>`;
         return;
       }
 
-      headerBackBtn.classList.add("hidden");
-      headerBackBtn.classList.remove("inline-flex");
-      breadcrumbEl.innerHTML = `<span class="text-slate-200 font-medium">${ACTIVE_BRAND}</span>`;
+      headerBackBtn.classList.remove("hidden");
+      headerBackBtn.classList.add("inline-flex");
+
+      const bike = BIKE_DATA.BAJAJ[currentState.modelIndex];
+      breadcrumbEl.innerHTML = `
+        <button type="button" id="bcModels" class="hover:text-white transition-colors">BAJAJ</button>
+        <span class="text-slate-500">/</span>
+        <span class="text-white font-medium">${bike.name}</span>
+      `;
+      document.getElementById("bcModels").addEventListener("click", () => {
+        navigateTo({ view: "models", brand: "BAJAJ", modelIndex: null });
+      });
     }
 
     function render() {
       renderHeaderControls();
-      if (currentState.view === "calc" && BIKE_DATA[ACTIVE_BRAND]?.[currentState.modelIndex]) {
-        renderCalculatorView(ACTIVE_BRAND, currentState.modelIndex);
+      if (currentState.view === "calc" && BIKE_DATA.BAJAJ[currentState.modelIndex]) {
+        renderCalculatorView(currentState.modelIndex);
       } else {
-        renderModelsView(ACTIVE_BRAND);
+        renderModelsView();
       }
     }
 
-    function renderModelsView(brand) {
-      const models = BIKE_DATA[brand];
-
+    function renderModelsView() {
+      const models = BIKE_DATA.BAJAJ;
       appEl.innerHTML = `
         <section class="fade-in">
           <div class="mb-6">
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">${brand} Models</h2>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">BAJAJ Models</h2>
           </div>
 
           <div class="grid grid-cols-1 gap-3">
@@ -249,13 +306,12 @@
               <button
                 type="button"
                 data-model-idx="${idx}"
-                class="group w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 sm:p-5 rounded-2xl bg-slate-900/90 hover:bg-slate-800/90 border border-slate-800 hover:border-indigo-500/60 transition-all duration-150 text-left focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                class="group w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 sm:p-5 rounded-2xl bg-slate-900/85 hover:bg-slate-800/90 border border-slate-700/80 hover:border-sky-400/70 backdrop-blur-sm transition-all duration-150 text-left focus:outline-none focus:ring-2 focus:ring-sky-500"
               >
-                <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-indigo-200 transition-colors">${bike.name}</h3>
-
+                <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-sky-200 transition-colors">${bike.name}</h3>
                 <div class="flex items-center justify-between sm:justify-end gap-4">
                   <span class="text-lg sm:text-xl font-extrabold text-emerald-400 tabular-nums">${formatLKR(bike.price)}</span>
-                  <div class="w-8 h-8 rounded-lg bg-slate-950/70 border border-slate-700/60 flex items-center justify-center text-slate-400 group-hover:text-white group-hover:border-indigo-500/50 transition-all shrink-0">
+                  <div class="w-8 h-8 rounded-lg bg-slate-950/70 border border-slate-700/60 flex items-center justify-center text-slate-300 group-hover:text-white group-hover:border-sky-400/60 transition-all shrink-0">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                     </svg>
@@ -270,26 +326,25 @@
       appEl.querySelectorAll("[data-model-idx]").forEach(item => {
         item.addEventListener("click", () => {
           const modelIndex = parseInt(item.getAttribute("data-model-idx"), 10);
-          navigateTo({ view: "calc", brand, modelIndex });
+          navigateTo({ view: "calc", brand: "BAJAJ", modelIndex });
         });
       });
     }
 
-    function renderCalculatorView(brand, modelIndex) {
-      const bike = BIKE_DATA[brand][modelIndex];
-      const meta = brandMeta[brand];
+    function renderCalculatorView(modelIndex) {
+      const bike = BIKE_DATA.BAJAJ[modelIndex];
 
       appEl.innerHTML = `
         <section class="fade-in space-y-6">
-          <div class="rounded-2xl bg-slate-900/95 border border-slate-800 p-5 sm:p-6 shadow-xl">
+          <div class="rounded-2xl bg-slate-900/88 border border-slate-700/80 backdrop-blur-sm p-5 sm:p-6 shadow-xl">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-800">
               <div>
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider ${meta.badge} mb-2">
-                  ${brand}
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider text-sky-300 bg-sky-500/15 mb-2">
+                  BAJAJ
                 </span>
                 <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">${bike.name}</h2>
               </div>
-              <div class="sm:text-right bg-slate-950/70 border border-slate-800/80 rounded-xl px-4 py-3">
+              <div class="sm:text-right bg-slate-950/75 border border-slate-800 rounded-xl px-4 py-3">
                 <span class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Bike Price</span>
                 <span class="text-2xl sm:text-3xl font-extrabold text-emerald-400 tabular-nums">${formatLKR(bike.price)}</span>
               </div>
@@ -309,17 +364,17 @@
                     min="0"
                     step="any"
                     placeholder="Enter down payment amount (e.g., 250000)"
-                    class="w-full pl-12 pr-4 py-3.5 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 text-base font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all tabular-nums"
+                    class="w-full pl-12 pr-4 py-3.5 rounded-xl bg-slate-950/85 border border-slate-700 text-white placeholder-slate-500 text-base font-semibold focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-all tabular-nums"
                   />
                 </div>
                 <button
                   type="submit"
-                  class="px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-lg shadow-indigo-600/25 transition-all cursor-pointer"
+                  class="px-7 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-500 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-lg shadow-sky-600/25 transition-all cursor-pointer"
                 >
                   Process
                 </button>
               </div>
-              <div id="validationMsg" class="hidden mt-3 px-4 py-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs sm:text-sm font-medium"></div>
+              <div id="validationMsg" class="hidden mt-3 px-4 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/35 text-rose-200 text-xs sm:text-sm font-medium"></div>
             </form>
           </div>
 
@@ -359,7 +414,7 @@
 
         const card1HTML = buildMethodCard({
           title: "1st Method - Special Downpayment",
-          limitPct: 75,
+          limitPct: 70,
           bikePrice: bike.price,
           downPayment,
           totalDeduction: bike.t1,
@@ -368,7 +423,7 @@
 
         const card2HTML = buildMethodCard({
           title: "02nd Method - Normal Process",
-          limitPct: 70,
+          limitPct: 75,
           bikePrice: bike.price,
           downPayment,
           totalDeduction: bike.t2,
@@ -389,15 +444,12 @@
     function buildMethodCard({ title, limitPct, bikePrice, downPayment, totalDeduction, isAvailable }) {
       if (!isAvailable) {
         return `
-          <article class="rounded-2xl bg-slate-900/90 border border-slate-800 p-5 sm:p-6 flex flex-col justify-between">
+          <article class="rounded-2xl bg-slate-900/88 border border-slate-700/80 backdrop-blur-sm p-5 sm:p-6 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-800">
                 <h3 class="text-lg font-extrabold text-white">${title}</h3>
               </div>
-              <div class="mt-6 p-5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-center">
-                <svg class="w-8 h-8 text-amber-400 mx-auto mb-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 100 20 10 10 0 000-20z" />
-                </svg>
+              <div class="mt-6 p-5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-center">
                 <p class="text-sm font-semibold text-amber-200">Not available for this model</p>
               </div>
             </div>
@@ -412,17 +464,17 @@
       const isApproved = downPayment >= totalDeduction && ltvRatio <= limitPct;
 
       const statusBadge = isApproved
-        ? `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shrink-0">
+        ? `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 shrink-0">
              <span class="text-sm leading-none">&#10003;</span> Approved
            </span>`
-        : `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30 shrink-0">
+        : `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/35 shrink-0">
              <span class="text-sm leading-none">&#10007;</span> Not eligible
            </span>`;
 
-      const borderAccent = isApproved ? "border-emerald-500/35" : "border-rose-500/35";
+      const borderAccent = isApproved ? "border-emerald-500/40" : "border-rose-500/40";
 
       return `
-        <article class="rounded-2xl bg-slate-900/95 border ${borderAccent} p-5 sm:p-6 shadow-xl flex flex-col">
+        <article class="rounded-2xl bg-slate-900/90 border ${borderAccent} backdrop-blur-sm p-5 sm:p-6 shadow-xl flex flex-col">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-800">
             <h3 class="text-lg font-extrabold text-white">${title}</h3>
             ${statusBadge}
@@ -433,7 +485,7 @@
               <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">
                 Monthly Installments
               </h4>
-              <div class="overflow-hidden rounded-xl border border-slate-800 bg-slate-950/50">
+              <div class="overflow-hidden rounded-xl border border-slate-800 bg-slate-950/65">
                 <table class="w-full text-sm">
                   <thead>
                     <tr class="bg-slate-900/90 text-slate-400 text-[11px] uppercase tracking-wider">
@@ -458,7 +510,7 @@
               </div>
             </div>
           ` : `
-            <div class="mt-6 p-6 rounded-xl bg-rose-500/10 border border-rose-500/25 text-center">
+            <div class="mt-6 p-6 rounded-xl bg-rose-500/15 border border-rose-500/30 text-center">
               <p class="text-base font-bold text-rose-300">Not eligible</p>
             </div>
           `}
@@ -467,8 +519,8 @@
     }
 
     (function init() {
-      const initial = { view: "brand", brand: ACTIVE_BRAND, modelIndex: null };
-      navigateTo(initial, true);
+      history.replaceState({ view: "models", brand: "BAJAJ", modelIndex: null }, "", "#models=BAJAJ");
+      showWelcomeScreen();
     })();
   </script>
 </body>
